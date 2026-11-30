@@ -85,6 +85,7 @@ let
 in
 {
   imports = [
+    ./agent-updates
     ./aerospace
     ./direnv
     ./fish
