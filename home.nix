@@ -13,6 +13,7 @@
       "$HOME/.cache/cargo/bin"
       "$HOME/.local/bin"
       "$HOME/superset/bin" # installer-managed; config.fish is a nix symlink so the installer's PATH edit fails — add it here instead
+      "$HOME/.blood/bin" # Blood toolchain (installer-managed; `blood toolchain` switches ~/.blood/default, bin/ symlinks follow it)
       "/Applications/Obsidian.app/Contents/MacOS"
     ];
 
