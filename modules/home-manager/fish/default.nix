@@ -105,6 +105,16 @@
           ISAAC_OMNI_SERVER=https://dbc-a5d4177a-49dc.cloud.databricks.com/api/2.0/omnigent isaac omni $argv
         '';
       };
+      # Isaac Claude billed to the Prototype Factory's service principal, not to me. The helper
+      # (~/.local/bin/factory-isaac-token, from the factory setup) refreshes the 72h token in
+      # ~/.isaac/gateway-overrides/ when under 48h remain. Extra args pass to `isaac claude`.
+      pf = {
+        description = "isaac claude as the Prototype Factory service principal";
+        body = ''
+          set -l cfg (factory-isaac-token factory-prototype-factory); or return
+          ISAAC_GATEWAY_CFG=$cfg isaac claude $argv
+        '';
+      };
       # Plain omni (not isaac) on the FEVM talk-demo workspace, with its own state dir so
       # isaac's harness overrides in ~/.omnigent don't apply and model calls hit FEVM's gateway.
       # First use: `omni-fevm setup`, then `omni-fevm login <ws>`.
