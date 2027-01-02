@@ -5,6 +5,9 @@
 #   `omni upgrade` follows tagged releases. Never omnigent's install.sh: it offers brew.
 # - GTM Genie: updated only via `just gtm-genie-update` in ai-kitchen-dbx (Homebrew-safe).
 # - Stock genie (~/.local/bin/genie, ~/.genie): official databricks/genie-code-cli install.sh.
+# - crane-nightly (~/.local/bin): only via `just crane-nightly-update` in ai-kitchen-dbx (pinned,
+#   hash-checked installer). GitHub keeps only three nightlies. The release `crane` is the nix
+#   module ../crane.
 #
 # Harness wiring: omnigent resolves the binary from OMNIGENT_GENIE_PATH and seeds each
 # session's private home from the runner's GENIE_HOME (forwarded to the runner only through
@@ -54,6 +57,9 @@ let
       update_gtm_genie() {
         just -f "$HOME/Projects/Databricks/ai-kitchen-dbx/justfile" gtm-genie-update
       }
+      update_crane_nightly() {
+        just -f "$HOME/Projects/Databricks/ai-kitchen-dbx/justfile" crane-nightly-update
+      }
       update_stock_genie() {
         local latest current dir
         latest="$(gh api repos/databricks/genie-code-cli/releases/latest --jq .tag_name)" || return 1
@@ -76,6 +82,7 @@ let
       # Always regenerate: a GTM update can change its managed clf profile.
       step "genie harness home (genie-harness-home)" ${genieHarnessHome}/bin/genie-harness-home
       step "stock Genie Code CLI" update_stock_genie
+      step "crane-nightly (just crane-nightly-update)" update_crane_nightly
 
       if ((''${#failed[@]})); then
         msg="Failed: $(IFS=', '; echo "''${failed[*]}"). See ${logFile}"
