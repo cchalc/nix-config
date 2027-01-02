@@ -87,6 +87,7 @@ in
   imports = [
     ./agent-updates
     ./aerospace
+    ./leech
     ./direnv
     ./fish
     ./git
