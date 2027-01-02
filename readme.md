@@ -115,6 +115,18 @@ installs — the hook files are versioned by herdr and don't update themselves).
 Stop a running server (`herdr server stop`, ends its panes; agents resume via
 `resume_agents_on_restore`) so the next launch uses the new binary.
 
+### Agent tool updates (omnigent, Genie Code)
+
+`modules/home-manager/agent-updates/` holds the weekly update job and the Genie wiring.
+
+- **Weekly job.** The launchd agent `agent-tool-updates` runs every Monday at 09:00. It upgrades
+  omnigent (`omni upgrade`, stable releases), GTM Genie and the stock Genie Code CLI. It keeps
+  Homebrew off `PATH` and logs to `~/Library/Logs/agent-tool-updates.log`. To run it now, use
+  `launchctl kickstart gui/$(id -u)/org.nix-community.home.agent-tool-updates`.
+- **Genie harness.** `genie-harness-home` builds `~/.genie-omnigent/config.toml` from GTM Genie's
+  config. The fish wrappers `omni`/`omnigent` then make GTM Genie omnigent's `genie` harness.
+  `omni-genie` starts a session on it, using the local server.
+
 ### Window management (AeroSpace + sketchybar)
 
 AeroSpace (`modules/home-manager/aerospace`) replaces yabai as the tiling window
