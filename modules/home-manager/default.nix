@@ -94,6 +94,7 @@ in
     ./jujutsu
     ./rex
     ./sketchybar
+    ./tangled
     ./television
     ./tmux
   ];
